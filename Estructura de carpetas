@@ -1,0 +1,186 @@
+{
+  "siteName": "Academia de Automatización",
+  "hero": {
+    "headline": "Tu tutor de automatización con n8n + IA",
+    "subhead": "Aprende rápido con retos prácticos, plantillas y seguimiento semanal.",
+    "primaryCta": { "label": "Empezar cuestionario", "href": "/cuestionario" },
+    "secondaryCta": { "label": "Ver plan de 4 semanas", "href": "#ruta-4-semanas" }
+  },
+  "nav": [
+    { "id": "hero", "label": "Inicio" },
+    { "id": "ruta-4-semanas", "label": "Ruta de 4 semanas" },
+    { "id": "retos", "label": "Retos por niveles" },
+    { "id": "biblioteca", "label": "Biblioteca de recursos" },
+    { "id": "ia", "label": "Sección IA" },
+    { "id": "metricas", "label": "Métricas y hábitos" },
+    { "id": "portafolio", "label": "Portafolio" },
+    { "id": "ayuda", "label": "Centro de ayuda" },
+    { "id": "contacto", "label": "Créditos y contacto" }
+  ],
+  "ruta4Semanas": [
+    {
+      "semana": "Semana 1",
+      "titulo": "Fundamentos de n8n",
+      "contenido": "Triggers, nodos, credenciales, ejecución, JSON y debugging.",
+      "ejercicios": [
+        "Trigger + acción simple (ej. cron → email).",
+        "Transformación JSON (Set/Code) con salida limpia.",
+        "Ruta de error mínima + alerta."
+      ]
+    },
+    {
+      "semana": "Semana 2",
+      "titulo": "Integraciones útiles",
+      "contenido": "Gmail, Sheets, Notion, Slack, Webhooks y HTTP Request.",
+      "ejercicios": [
+        "Leer emails → extraer datos → guardar en Sheets/Notion.",
+        "Webhook → crear registro + notificar en Slack/Telegram.",
+        "HTTP Request a una API pública + guardar respuesta."
+      ]
+    },
+    {
+      "semana": "Semana 3",
+      "titulo": "IA dentro del flujo",
+      "contenido": "Resumen, clasificación, extracción estructurada y validación.",
+      "ejercicios": [
+        "Flujo con IA que entregue JSON válido + validación.",
+        "1 workflow “producción” con reintento limitado y logs."
+      ]
+    },
+    {
+      "semana": "Semana 4",
+      "titulo": "Calidad y despliegue",
+      "contenido": "Errores, alertas, backups, métricas y documentación.",
+      "ejercicios": [
+        "Sistema de alertas ante fallos + registro en base.",
+        "Backup/export de workflows + checklist de release.",
+        "Proyecto final con README y capturas."
+      ]
+    }
+  ],
+  "retos": [
+    {
+      "nivel": 1,
+      "titulo": "Captura y registro",
+      "retos": [
+        {
+          "nombre": "Email → Registro",
+          "objetivo": "Registrar leads/ofertas en una base sin perder nada.",
+          "pasos": ["Trigger de Gmail", "Parser básico", "Crear registro", "Notificar"],
+          "nodos": ["Gmail Trigger", "HTML Extract/Code", "Notion/Airtable", "Email/Telegram"],
+          "exito": ["No duplica", "Campos normalizados", "Notificación enviada"],
+          "resultado": "Registro creado + link de referencia"
+        }
+      ]
+    },
+    {
+      "nivel": 2,
+      "titulo": "Webhooks + decisiones",
+      "retos": [
+        {
+          "nombre": "Webhook → Router",
+          "objetivo": "Recibir datos y rutear según reglas (IF).",
+          "pasos": ["Webhook", "Validación", "IF", "Acción por rama", "Log"],
+          "nodos": ["Webhook", "IF", "Set/Code", "Sheets/Notion", "Logger"],
+          "exito": ["Valida", "Ruta correcta", "Log guarda estado"],
+          "resultado": "Ejecución trazable con estado"
+        }
+      ]
+    },
+    {
+      "nivel": 3,
+      "titulo": "IA con salida estructurada",
+      "retos": [
+        {
+          "nombre": "Extracción a JSON",
+          "objetivo": "Extraer campos de texto no estructurado a JSON válido.",
+          "pasos": ["Entrada texto", "Prompt", "Validar JSON", "Fallback si falla", "Guardar"],
+          "nodos": ["LLM", "Code", "IF", "Notion/Airtable"],
+          "exito": ["JSON válido", "No inventa", "Fallback funciona"],
+          "resultado": "Campos listos para automatizar"
+        }
+      ]
+    },
+    {
+      "nivel": 4,
+      "titulo": "Producción y calidad",
+      "retos": [
+        {
+          "nombre": "Workflow con errores + alertas",
+          "objetivo": "Crear un flujo robusto (ruta de error, reintentos, dedupe, métricas).",
+          "pasos": ["Dedupe", "Ejecución", "Error branch", "Retry", "Alerta", "Métrica"],
+          "nodos": ["Code", "IF", "Wait", "Email/Slack/Telegram", "DB/Sheets"],
+          "exito": ["Idempotente", "Alertas", "Métricas registradas"],
+          "resultado": "Flujo defendible para portafolio"
+        }
+      ]
+    }
+  ],
+  "biblioteca": {
+    "docs": [
+      { "label": "Documentación n8n", "url": "https://docs.n8n.io/" }
+    ],
+    "apis": [
+      { "label": "APIs útiles (placeholder)", "url": "#" }
+    ],
+    "repos": [
+      { "label": "Repos y plantillas (placeholder)", "url": "#" }
+    ]
+  },
+  "promptsIA": [
+    {
+      "titulo": "Resumen diario",
+      "plantilla": "Resume el siguiente texto en 5 bullets, sin relleno, orientado a decisión:\n\n[TEXTO]"
+    },
+    {
+      "titulo": "Clasificación de texto",
+      "plantilla": "Clasifica el texto en una de estas categorías: [A,B,C]. Devuelve SOLO JSON válido con {\"categoria\":\"\",\"confianza\":0-1,\"razon_corta\":\"\"}.\n\n[TEXTO]"
+    },
+    {
+      "titulo": "Extracción a JSON",
+      "plantilla": "Extrae a este esquema y devuelve SOLO JSON válido. Si falta info, usa null.\nEsquema: {\"nombre\":null,\"email\":null,\"empresa\":null,\"objetivo\":null}\n\n[TEXTO]"
+    },
+    {
+      "titulo": "Redacción de email operativo",
+      "plantilla": "Escribe un email profesional y directo. Devuelve: asunto + cuerpo máximo 6 líneas.\nContexto:\n[CONTEXTO]"
+    }
+  ],
+  "metricas": {
+    "tableros": [
+      "Tiempo ahorrado",
+      "Flujos en producción",
+      "Fallos/alertas",
+      "Mejoras pendientes"
+    ]
+  },
+  "portafolio": [
+    {
+      "titulo": "Workflow A — Beauty Content Factory",
+      "descripcion": "De sesión real a pack de contenido consistente con control de calidad y entrega ordenada.",
+      "workflowJson": "workflow.json (placeholder)",
+      "impacto": "Tiempo ahorrado estimado: (placeholder)"
+    },
+    {
+      "titulo": "Workflow B — PPM/Deck Generator",
+      "descripcion": "Genera PPM PDF + PPTX, checklist de faltantes y versión v1 en minutos.",
+      "workflowJson": "workflow.json (placeholder)",
+      "impacto": "Estandarización de propuestas: (placeholder)"
+    },
+    {
+      "titulo": "Workflow C — Lead → Propuesta → Cierre",
+      "descripcion": "Pipeline comercial: cualificación, propuesta, seguimiento y onboarding.",
+      "workflowJson": "workflow.json (placeholder)",
+      "impacto": "Mejora de cierre: (placeholder)"
+    },
+    {
+      "titulo": "Workflow D — Job Radar + CV Tailor",
+      "descripcion": "Detecta ofertas, puntúa match y genera pack listo para aplicar (CV + resumen + checklist).",
+      "workflowJson": "workflow.json (placeholder)",
+      "impacto": "Tiempo por candidatura: (placeholder)"
+    }
+  ],
+  "contacto": {
+    "linea": "Mentoría especializada en IA y automatización",
+    "cta": { "label": "Contactar para mentoría", "href": "#" }
+  }
+}
